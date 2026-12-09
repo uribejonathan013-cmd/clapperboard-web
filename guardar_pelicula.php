@@ -13,33 +13,21 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// 2. Sanitizar textos
+// 2. Sanitizar textos y URL de imagen
 $titulo = trim(strip_tags($_POST['titulo'] ?? ''));
 $genero = trim(strip_tags($_POST['genero'] ?? ''));
+$imagen = trim($_POST['imagen'] ?? '');
 
-if (empty($titulo) || empty($genero) || !isset($_FILES['imagen']) || $_FILES['imagen']['error'] !== UPLOAD_ERR_OK) {
-    die("<script>alert('Error: Todos los campos y la imagen son obligatorios.'); window.history.back();</script>");
+if (empty($titulo) || empty($genero) || empty($imagen)) {
+    die("<script>alert('Error: Todos los campos y la URL del póster son obligatorios.'); window.history.back();</script>");
 }
 
-// 3. Validar extensión y tipo de imagen
-$archivoTmp  = $_FILES['imagen']['tmp_name'];
-$nombreOrig  = $_FILES['imagen']['name'];
-$extension   = strtolower(pathinfo($nombreOrig, PATHINFO_EXTENSION));
-$permitidas  = ['jpg', 'jpeg', 'png', 'webp'];
-
-if (!in_array($extension, $permitidas)) {
-    die("<script>alert('Error: Solo se permiten imágenes JPG, PNG o WEBP.'); window.history.back();</script>");
+// 3. Validar formato de URL segura (http o https)
+if (!filter_var($imagen, FILTER_VALIDATE_URL) || !preg_match('/^https?:\/\//i', $imagen)) {
+    die("<script>alert('Error: Ingresa una URL válida que comience con http:// o https://'); window.history.back();</script>");
 }
 
-// Generar nombre único para evitar sobrescribir imágenes existentes
-$nombreArchivo = uniqid('poster_') . '.' . $extension;
-$rutaDestino   = __DIR__ . '/img/' . $nombreArchivo;
-
-if (!move_uploaded_file($archivoTmp, $rutaDestino)) {
-    die("<script>alert('Error al guardar la imagen en el servidor. Verifica permisos de la carpeta img.'); window.history.back();</script>");
-}
-
-// 4. Guardar en MySQL con PDO
+// 4. Guardar en TiDB Cloud / MySQL con PDO
 try {
     $conexion = new Conexion();
     $pdo = $conexion->conectar();
@@ -48,7 +36,7 @@ try {
     $stmt->execute([
         ':titulo' => $titulo,
         ':genero' => $genero,
-        ':imagen' => $nombreArchivo
+        ':imagen' => $imagen
     ]);
 
     header("Location: agregar_pelicula.php?msg=ok");
