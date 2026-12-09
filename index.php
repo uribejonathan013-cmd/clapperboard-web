@@ -68,8 +68,13 @@ $peliculas = $pdo->query("SELECT * FROM peliculas ORDER BY id ASC")->fetchAll();
       
       <div class="grid-peliculas">
         <?php foreach ($peliculas as $peli): ?>
+          <?php
+            $srcImagen = (strpos($peli['imagen'], 'http') === 0)
+                ? $peli['imagen']
+                : 'img/' . $peli['imagen'];
+          ?>
           <article class="card-pelicula" onclick="location.href='calificar.php?pelicula=<?= urlencode($peli['titulo']) ?>'">
-            <img src="img/<?= htmlspecialchars($peli['imagen']) ?>" alt="<?= htmlspecialchars($peli['titulo']) ?>" class="poster-img">
+            <img src="<?= htmlspecialchars($srcImagen) ?>" alt="<?= htmlspecialchars($peli['titulo']) ?>" class="poster-img">
             <h4><?= htmlspecialchars($peli['titulo']) ?></h4>
             <p><?= htmlspecialchars($peli['genero']) ?></p>
           </article>
