@@ -51,9 +51,9 @@ $usuarioActualId = $_SESSION['usuario_id'];
       <?php if (isset($_GET['msg'])): ?>
         <div class="alerta-crud">
           <?php
-            if ($_GET['msg'] === 'creado') echo '✅ ¡Tu calificación y reseña se guardaron en la base de datos!';
-            if ($_GET['msg'] === 'actualizado') echo '✏️ Reseña actualizada correctamente.';
-            if ($_GET['msg'] === 'eliminado') echo '🗑️ Reseña eliminada de la base de datos.';
+            if ($_GET['msg'] === 'creado') echo ' ¡Se guardó tu calificación!';
+            if ($_GET['msg'] === 'actualizado') echo ' Reseña actualizada correctamente.';
+            if ($_GET['msg'] === 'eliminado') echo ' Reseña eliminada de la base de datos.';
           ?>
         </div>
       <?php endif; ?>
