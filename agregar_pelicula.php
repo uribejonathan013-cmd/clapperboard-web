@@ -40,8 +40,7 @@ if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'editor') {
         <div class="alerta-crud">🎬 ¡Película agregada correctamente a la cartelera!</div>
       <?php endif; ?>
 
-      <!-- enctype="multipart/form-data" es obligatorio para subir imágenes -->
-      <form action="guardar_pelicula.php" method="POST" enctype="multipart/form-data">
+      <form action="guardar_pelicula.php" method="POST">
         <div class="grupo-input">
           <label for="titulo">Nombre de la película:</label>
           <input type="text" id="titulo" name="titulo" required placeholder="Ej. Interstellar">
@@ -53,8 +52,8 @@ if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'editor') {
         </div>
 
         <div class="grupo-input">
-          <label for="imagen">Póster de la película (JPG, PNG, WEBP):</label>
-          <input type="file" id="imagen" name="imagen" accept="image/jpeg, image/png, image/webp" required style="color: #fff; padding: 8px 0;">
+          <label for="imagen">URL del Póster de la película (https://...):</label>
+          <input type="url" id="imagen" name="imagen" required placeholder="https://ejemplo.com/poster.jpg">
         </div>
 
         <button type="submit" class="btn-primary" style="margin-top: 10px;">Guardar Película</button>
