@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clapperboard - Calificar Película</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO Y NAVEGACIÓN -->
+  <header class="header">
+    <div class="logo">
+      <h1>Clapperboard</h1>
+    </div>
+    <nav class="nav">
+      <ul>
+        <li><a href="index.php">Inicio</a></li>
+        <li><a href="index.php#cartelera">Cartelera</a></li>
+        <li><a href="registro.html" class="nav-btn">Registrarse</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- FORMULARIO EN APARTADO INDEPENDIENTE -->
+  <main class="main-registro">
+    <div class="contenedor-formulario">
+      <h2>Calificar Película</h2>
+      
+      <form id="form-calificar">
+        <div class="grupo-input">
+          <label for="select-pelicula">Selecciona la película:</label>
+          <select id="select-pelicula" style="padding: 10px; border-radius: 5px; background: #1a1a2e; color: #fff; border: 1px solid #0f3460; font-size: 1rem;">
+            <option value="dune2">Dune: Parte Dos</option>
+            <option value="batman">The Batman</option>
+            <option value="ready">Ready Player One</option>
+            <option value="spiderman">Spider-Man: Brand New Day</option>
+          </select>
+        </div>
+
+        <div class="grupo-input" style="margin-top: 15px;">
+          <label>Tu calificación:</label>
+          <div style="display: flex; align-items: center; gap: 15px; margin-top: 5px;">
+            <input type="range" id="input-estrellas" min="0.5" max="5" step="0.5" value="5" style="flex: 1; accent-color: #e94560; cursor: pointer;">
+            <span id="valor-estrellas" style="font-weight: bold; color: #ffc107; font-size: 1.1rem; min-width: 90px;"> ⭐5.0 / 5</span>
+          </div>
+        </div>
+
+        <div class="grupo-input">
+          <label for="texto-opinion">Reseña:</label>
+          <textarea id="texto-opinion" rows="4" placeholder="Escribe lo que te pareció la película..." style="padding: 10px; border-radius: 5px; background: #1a1a2e; color: #fff; border: 1px solid #0f3460; font-size: 1rem; font-family: inherit; resize: vertical;"></textarea>
+        </div>
+
+        <button type="submit" id="btn-publicar" class="btn-primary" style="margin-top: 10px;">Publicar Reseña</button>
+        <div id="mensaje-exito" style="margin-top: 12px; font-weight: bold; text-align: center; color: #38a169;"></div>
+        
+        <a href="./index.php" class="link-volver">← Volver a la Cartelera</a>
+      </form>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <p>&copy; 2026 Clapperboard</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
