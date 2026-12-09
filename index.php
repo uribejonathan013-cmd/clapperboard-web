@@ -18,7 +18,7 @@ $peliculas = $pdo->query("SELECT * FROM peliculas ORDER BY id ASC")->fetchAll();
 
   <header class="header">
     <div class="logo">
-      <h1>Clapperboard</h1>
+      <h1>Clapperboar</h1>
     </div>
     <nav class="nav">
       <ul>
