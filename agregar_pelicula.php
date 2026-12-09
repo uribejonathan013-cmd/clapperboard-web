@@ -37,7 +37,7 @@ if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'editor') {
       <h2>Agregar Nueva Película</h2>
 
       <?php if (isset($_GET['msg']) && $_GET['msg'] === 'ok'): ?>
-        <div class="alerta-crud">🎬 ¡Película agregada correctamente a la cartelera!</div>
+        <div class="alerta-crud"> ¡Película agregada correctamente a la cartelera!</div>
       <?php endif; ?>
 
       <form action="guardar_pelicula.php" method="POST">
